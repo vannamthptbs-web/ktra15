@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bài Thi Trắc Nghiệm</title>
+    <style>
+        /* Tối ưu hóa cho iPhone/iPad */
+        input, textarea, select { font-size: 16px !important; }
+        button, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-[100dvh]">
+    <div id="root"></div>
+    <script>
+        // DỮ LIỆU CÂU HỎI ĐƯỢC LƯU CỨNG VÀO FILE KHI BẤM TẢI
+        window.QUIZ_DATA = [{"id":"177555204156545awe","options":["Quá trình tăng kích thước của các hệ cơ quan trong cơ thể.","Quá trình tăng kích thước của cơ thể do tăng kích thước và số lượng của tế bào.","Quá trình tăng kích thước của các mô trong cơ thể.","Quá trình tăng kích thước của các cơ quan trong cơ thể."],"type":"multiple","text":"Sinh trưởng của cơ thể động vật là gì?","points":0.4,"correctAnswer":"Quá trình tăng kích thước của cơ thể do tăng kích thước và số lượng của tế bào."},{"id":"177555204234443xc1","text":"Phát triển của cơ thể động vật diễn ra như thế nào?","correctAnswer":"Các quá trình liên quan mật thiết với nhau là sinh trưởng, phân hoá tế bào và phát sinh hình thái các cơ quan và cơ thể.","points":0.4,"type":"multiple","options":["Các quá trình liên quan mật thiết với nhau là sinh trưởng và phát sinh hình thái các cơ quan và cơ thể.","Các quá trình liên quan mật thiết với nhau là sinh trưởng và phân hoá tế bào","Các quá trình liên quan mật thiết với nhau là sinh trưởng, phân hoá tế bào và phát sinh hình thái các cơ quan và cơ thể.","Các quá trình liên quan mật thiết với nhau là phân hoá tế bào và phát sinh hình thái các cơ quan và cơ thể."]},{"id":"1775552043284fbhur","points":0.4,"correctAnswer":"Bắt đầu từ hợp tử, diễn ra trong trứng và sau khi trứng nở, kết thúc khi già và chết.","text":"Sinh trưởng và phát triển của chim bồ câu diễn ra như thế nào?","type":"multiple","options":["Bắt đầu từ khi trứng nở đến khi chim trưởng thành và sinh sản được","Bắt đầu từ khi trứng nở ra đến khi già và chết","Bắt đầu từ lúc trứng được thụ tinh và kéo dài đến lúc chim trưởng thành","Bắt đầu từ hợp tử, diễn ra trong trứng và sau khi trứng nở, kết thúc khi già và chết."]},{"id":"1775552043547lsks9","text":"Khi nuôi lợn ỉ, nên xuất chuồng lúc chúng đạt khối lượng 50 – 60 kg. vì sao?","points":0.4,"correctAnswer":"Sau giai đoạn này lợn lớn rất chậm.","type":"multiple","options":["Đó là cỡ lớn nhất của chúng.","Sau giai đoạn này lợn lớn rất chậm.","Sau giai đoạn này lợn sẽ dễ bị bệnh.","Nuôi lâu thịt lợn sẽ không ngon."]},{"id":"17755520438223p327","text":"Vì sao nuôi cá rô phi nên thu hoạch sau 1 năm mà không để lâu hơn ?","correctAnswer":"Cá rô phi có tuổi thọ ngắn.","points":0.4,"type":"multiple","options":["Sau 1 năm cá đã đạt kích thước tối đa.","Cá nuôi lâu thịt sẽ dai và không ngon.","Tốc độ lớn của cá rô phi nhanh nhất ở năm đầu sau đó sẽ giảm.","Cá rô phi có tuổi thọ ngắn."]},{"id":"1775552044100hwdn3","options":["Sự thay đổi đột ngột về hình thái, cấu tạo và từ từ về sinh lý của động vật sau khi sinh ra hoặc nở từ trứng ra.","Sự thay đổi từ từ về hình thái, cấu tạo và đột ngột về sinh lý của động vật sau khi sinh ra hoặc nở từ trứng ra.","Sự thay đổi đột ngột về hình thái, cấu tạo và sinh lý của động vật sau khi sinh ra hoặc nở từ trứng ra.","Sự thay đổi từ từ về hình thái, cấu tạo và về sinh lý của động vật sau khi sinh ra hoặc nở từ trứng ra."],"type":"multiple","correctAnswer":"Sự thay đổi đột ngột về hình thái, cấu tạo và sinh lý của động vật sau khi sinh ra hoặc nở từ trứng ra.","points":0.4,"text":"Biến thái ở động vật là gì?"},{"id":"1775552044373zu1lb","correctAnswer":"Đặc điểm hình thái, cấu tạo, sinh lý tương tự với con trưởng thành.","points":0.4,"text":"Sinh trưởng và phát triển của động vật không qua biến thái là kiểu phát triển diễn ra như thế nào?","options":["Đặc điểm hình thái, cấu tạo, sinh lý tương tự với con trưởng thành.","Đặc điểm hình thái, cấu tạo và sinh lý khác với con trưởng thành","Đặc điểm hình thái, cấu tạo và sinh lý  giống với con trưởng thành.","Đặc điểm hình thái, cấu tạo giống với con trưởng thành và sinh lý khác với con trưởng thành."],"type":"multiple"},{"id":"1775552044662f87zn","correctAnswer":"Không phải qua lột xác.","points":0.4,"text":"Phát triển không qua biến thái có đặc điểm gì?","options":["Không phải qua lột xác.","Ấu trùng giống con trưởng thành.","Con non khác con trưởng thành.","Phải qua một lần lột xác."],"type":"multiple"},{"id":"1775552044935dcwg8","type":"multiple","options":["Cá chép, gà, thỏ, khỉ","Cánh cam, bọ rùa, bướm, ruồi.","Bọ ngựa, cào cào, tôm, cua","Châu chấu, ếch, muỗi."],"points":0.4,"correctAnswer":"Cá chép, gà, thỏ, khỉ","text":"Những động vật sinh trưởng và phát triển không qua biến thái gồm những loài nào sau đây?"},{"id":"1775552045210u9e6x","type":"multiple","options":["Trường hợp ấu trùng phát triển hoàn thiện, trải qua nhiều lần biến đổi nó biến thành con trưởng thành","Trường hợp ấu trùng phát triển chưa hoàn thiện, trải qua nhiều lần biến đổi nó biến thành con trưởng thành.","Trường hợp ấu trùng phát triển chưa hoàn thiện, trải qua nhiều lần lột xác nó biến thành con trưởng thành","Trường hợp ấu trùng phát triển hoàn thiện, trải qua nhiều lần lột xác nó biến thành con trưởng thành"],"text":"Sinh trưởng và phát triển của động vật qua biến thái không hoàn toàn như thế nào?","correctAnswer":"Trường hợp ấu trùng phát triển chưa hoàn thiện, trải qua nhiều lần lột xác nó biến thành con trưởng thành","points":0.4},{"id":"1775552045484s1hwq","correctAnswer":"Đặc điểm hình thái, sinh lí rất khác với con trưởng thành","points":0.4,"text":"Phát triển của động vật qua biến thái hoàn toàn là kiểu phát triển mà con non có đặc điểm như thế nào?","type":"multiple","options":["Đặc điểm hình thái, sinh lí rất khác với con trưởng thành","Đặc điểm hình thái, cấu tạo tương tự với con trưởng thành, nhưng khác về sinh lý","Đặc điểm hình thái, cấu tạo và sinh lý tương tự với con trưởng thành.","Đặc điểm hình thái, cấu tạo và sinh lý gần giống với con trưởng thành."]},{"id":"17755520457550vatu","type":"multiple","options":["Có giai đoạn con non dài hơn giai đoạn trưởng thành.","Có hình thái cấu tạo của con non khác với con trưởng thành.","Chịu ảnh hưởng rõ rệt của hormone.","Trải qua nhiều lần lột xác mới trở thành cơ thể trưởng thành."],"points":0.4,"correctAnswer":"Trải qua nhiều lần lột xác mới trở thành cơ thể trưởng thành.","text":"Sinh trưởng phát triển có biến thái không hoàn toàn sai khác cơ bản với kiểu sinh trưởng phát triển không qua biến thái chỗ nào?"},{"id":"1775552046021mgtme","type":"multiple","options":["Nhân tố di truyền.","Tuổi thọ.","Thức ăn.","Nhiệt độ và ánh sáng."],"text":"Nhân tố bên trong nào quan trong điều khiển sinh trưởng và phát triển của động vật?","correctAnswer":"Nhân tố di truyền.","points":0.4},{"id":"17755520462964vxjb","type":"multiple","options":["Thyroxine và GH.","GH và estrogen.","thyroxine và testosterone.","estrogen và testosterone."],"points":0.4,"correctAnswer":"Thyroxine và GH.","text":"Các hormone ảnh hưởng chủ yếu lên sự sinh trưởng của động vật có xương sống là gì?"},{"id":"1775552046567ph1pf","type":"multiple","options":["Tinh hoàn.","Tuyến giáp.","Tuyến yên.","Buồng trứng."],"correctAnswer":"Tuyến yên.","points":0.4,"text":"Hormone sinh trưởng (GH) được sản sinh ra ở đâu?"},{"id":"1775552046835jv5n3","type":"multiple","options":["Nó được tiết ra bởi tuyến giáp.","Chỉ có tác dụng đối với sự sinh trưởng và phát triển của người mà không có vai trò đối với loài khác.","Tác động chủ yếu vào quá trình tổng hợp lipit.","Kích thích sự phát triển của xương."],"text":"Nói về hormone sinh trưởng GH, phát biểu nào sau đúng ?","points":0.4,"correctAnswer":"Kích thích sự phát triển của xương."},{"id":"1775552047123v6uke","options":["Hormone kích thích trứng, hormone tạo thể vàng.","Progesterone và Estrogen.","Hormone kích dục nhau thai Progesterone.","Hormone kích nang trứng Estrogen."],"type":"multiple","points":0.4,"correctAnswer":"Hormone kích thích trứng, hormone tạo thể vàng.","text":"Tuyến yên sản sinh ra các hormone sinh trưởng, phát triển nào?"},{"id":"17755520474036rfgb","type":"multiple","options":["Chậm lớn hoặc ngừng lớn, trí tuệ kém.","Các đặc điểm sinh dục phụ nữ kém phát triển.","Người bé nhỏ hoặc khổng lồ.","Các đặc điểm sinh dục nam kém phát triển."],"text":"Nếu tuyến yên sản sinh ra quá ít hoặc quá nhiều hormone sinh trưởng ở giai đoạn trẻ em sẽ dẫn đến hậu quả gì?","correctAnswer":"Người bé nhỏ hoặc khổng lồ.","points":0.4},{"id":"1775552047677272it","type":"multiple","options":["Làm cho xương dài ra và gây bệnh khổng lồ.","Gây ra bệnh to đầu xương chi.","Làm tăng sinh tế bào gây khối u.","Làm rối loạn chức năng các tuyến nội tiết khác"],"text":"Ở người trưởng thành nếu GH được tiết quả nhiều sẽ dẫn đến điều gì?","correctAnswer":"Gây ra bệnh to đầu xương chi.","points":0.4},{"id":"177555204794213xij","points":0.4,"correctAnswer":"Tuyến giáp.","text":"Thyroxine được sản sinh ra ở đâu?","options":["Tuyến giáp.","Tuyến yên.","Tinh hoàn.","Buồng trứng."],"type":"multiple"},{"id":"1775552048217fe7st","options":["Kích thích phân chia tế bào và tăng kích thước của tế bào qua tăng tổng hợp prôtêin.","Kích thích phát triển xương ( xương dài ra và to lên).","Kích thích chuyển hóa ở tế bào và kích thích quá trình sinh trưởng và phát triển bình thường của cơ thể.","Kích thích sinh trưởng và phát triển mạnh ở giai đoạn dậy thì."],"type":"multiple","points":0.4,"correctAnswer":"Kích thích chuyển hóa ở tế bào và kích thích quá trình sinh trưởng và phát triển bình thường của cơ thể.","text":"Tác dụng sinh lí của hormone thyroxine là gì?"},{"id":"177555204849379fp7","points":0.4,"correctAnswer":"I; II.","text":"Ở trẻ em, hiện tượng thiểu năng tuyến giáp thường dẫn đến những hậu quả nào dưới đây?\nI. Trẻ mới sinh thiếu thyroxine sẽ dẫn tới chậm phát triển trí tuệ (đần độn). \nII. Chậm lớn (hoặc ngừng lớn), chịu lạnh kém. \nIII. Vàng da kéo dài, nước tiểu, mồ hôi có màu vàng. \nIV. Không hình thành các đặc điểm sinh dục phụ thử cấp.","options":["I; II.","III; IV.","II; III.","IV; I."],"type":"multiple"},{"id":"1775552048783tjfyj","type":"multiple","options":["Hormone tuyến giáp có tác dụng thúc đẩy sự phân bào.","Hormone tuyến giáp có tác dụng kích thích sự rụng đuôi ở nòng nọc.","Thyroxine là hormone kích thích biến thái ở nòng nọc.","Thyroxine kích thích quá trình lột xác."],"correctAnswer":"Thyroxine là hormone kích thích biến thái ở nòng nọc.","points":0.4,"text":"Đề tìm hiểu các nhân tố ảnh hưởng tới quá trình biến thái của ếch, người ta làm thí nghiệm cho thêm hormone thyroxine của tuyến giáp vào môi trường nuôi nòng nọc thì thấy những con nòng nọc này nhanh chóng biến thành những con ếch bé xíu. Có thể kết luận là"},{"id":"1775552049053o10pm","text":"Hormone testosterone do sinh ra ở đâu?","correctAnswer":"Tinh hoàn tiết ra.","points":0.4,"options":["Tuyến yên tiết ra.","Tuyến giáp tiết ra.","Buồng trứng tiết ra.","Tinh hoàn tiết ra."],"type":"multiple"},{"id":"17755520493249vbxb","correctAnswer":"Kích thích sự sinh trưởng và phát triển các đặc điểm sinh dục phụ ở con đực","points":0.4,"text":"Testosterone có vai trò gì?","options":["Kích thích sự sinh trưởng và phát triển các đặc điểm sinh dục phụ ở con đực","Kích thích chuyển hoá ở tế bào và sinh trưởng, phát triển bình thường của cơ thể.","Tăng cường quá trình sinh tổng hợp prôtêin, do đó kích quá trình phân bào và tăng kích thước tế bào, vì vậy làm tăng cường sự sinh trưởng của cơ thể.","Kích thích sự sinh trưởng và phát triển các đặc điểm sinh dục phụ ở con cái."],"type":"multiple"},{"id":"1775552049593gxxw0","correctAnswer":"Làm cho chúng lớn nhanh và mập lên.","points":0.4,"text":"Để nuôi gà trống thịt người ta thường “thiến” (cắt bỏ tinh hoàn) của chúng  nhằm mục đích gì?","options":["Ngăn chúng không đi theo con mái nhà hàng xóm.","Không cho chúng đạp mái để gà mái đẻ nhiều trứng hơn.","Giảm tiêu tốn thức ăn cho chúng.","Làm cho chúng lớn nhanh và mập lên."],"type":"multiple"},{"id":"1775552049902ptuhb","points":0.4,"correctAnswer":"Phát triển mào và cựa, hình thành bộ lông sặc sỡ.","text":"Gà trống sau khi bị thiến thường không có đặc điểm nào?","options":["Phát triển mào và cựa, hình thành bộ lông sặc sỡ.","Lớn nhanh, dễ béo.","Mất bản năng sinh dục.","Không biết gáy."],"type":"multiple"},{"id":"17755520501758aky4","correctAnswer":"Kích thích sự sinh trưởng và phát triển các đặc điểm sinh dục phụ ở con cái.","points":0.4,"text":"Estrogen có vai trò gì?","options":["Kích thích sự sinh trưởng và phát triển các đặc điểm sinh dục phụ ở con đực.","Tăng cường quá trình sinh tổng hợp prôtêin, do đó kích quá trình phân bào và tăng kích thước tế bào, vì vậy làm tăng cường sự sinh trưởng của cơ thể.","Kích thích sự sinh trưởng và phát triển các đặc điểm sinh dục phụ ở con cái.","Kích thích chuyển hoá ở tế bào sinh trưởng, phát triển bình thường của cơ thể."],"type":"multiple"},{"id":"1775552050447384kt","text":"Ecdysone được sinh ra ở  đâu?","points":0.4,"correctAnswer":"Tuyến trước ngực.","options":["Tuyến giáp.","Tuyến trước ngực.","Tuyến yên.","Thể allata."],"type":"multiple"},{"id":"1775552050727uu4et","type":"multiple","options":["Gây ức chế sự lột xác của sâu bướm, kích thích sâu biến thành nhộng và bướm.","Gây ức chế sự lột xác của sâu bướm, kìm hãm sâu biến thành nhộng và bướm.","Gây lột xác của sâu bướm, kích thích sâu biến thành nhộng và bướm.","Gây lột xác của sâu bướm, ức chế sâu biến thành nhộng và bướm."],"correctAnswer":"Gây lột xác của sâu bướm, kích thích sâu biến thành nhộng và bướm.","points":0.4,"text":"Ecdysone có tác dụng gì đối với động vật không xương sống?"},{"id":"1775552050998csksl","text":"Sâu không biến được thành nhộng và bướm là do thiếu hoocmon nào?","points":0.4,"correctAnswer":"Ecdysone.","type":"multiple","options":["Ecdysone.","Estrogen.","Testosteron.","Thyroxine."]},{"id":"1775552051274jthmx","text":"Trong quá trình biến thái của côn trùng, hormone Ecdysone có tác động vào giai đoạn nào?","points":0.4,"correctAnswer":"Trong suốt giai đoạn hậu phôi.","options":["Chỉ trong giai đoạn phôi thai.","Trong suốt giai đoạn hậu phôi.","Chỉ ở giai đoạn ấu trùng.","Chỉ trong giai đoạn sau ấu trùng."],"type":"multiple"},{"id":"1775552051546pf7gc","correctAnswer":"Rút ngắn các giai đoạn phát triển, ấu trùng biến thái sớm.","points":0.4,"text":"Nếu hormone Ecdyson tiết ra quá nhiều thì sinh trưởng và phát triển ở ong sẽ như thế nào?","type":"multiple","options":["Kéo dài giai đoạn ấu trùng.","Rút ngắn các giai đoạn phát triển, ấu trùng biến thái sớm.","Không thể biến đổi nhộng thành ong.","Ong sẽ chết."]},{"id":"17755520518151u0f7","text":"Juvenile có tác dụng gì với động vật không xương sống?","points":0.4,"correctAnswer":"Gây lột xác của sâu bướm, ức chế sâu biến thành nhộng và bướm.","options":["Gây lột xác của sâu bướm, kích thích sâu biến thành nhộng và bướm.","Gây lột xác của sâu bướm, ức chế sâu biến thành nhộng và bướm.","Ức chế sự lột xác của sâu bướm, kích thích sâu biến thành nhộng và bướm.","Ức chế sự lột xác của sâu bướm, kìm hãm sâu biến thành nhộng và bướm."],"type":"multiple"},{"id":"1775552052086nwstk","type":"multiple","options":["Kéo dài giai đoạn ấu trùng.","Rút ngắn giai đoạn ấu trùng và nhanh chóng chuyển sang giai đoạn nhộng.","Không thể biến đổi nhộng thành ong.","Rút ngắn giai đoạn nhộng."],"text":"Nếu hormone juvenile tiết ra quá nhiều thì sinh trưởng và phát triển ở ong sẽ như thế nào?","points":0.4,"correctAnswer":"Kéo dài giai đoạn ấu trùng."},{"id":"17755520523576cpzv","text":"Trong quá trình biến thái của côn trùng, hormone juvenile có tác động vào giai đoạn nào?","points":0.4,"correctAnswer":"Trong suốt giai đoạn ấu trùng đến nhộng.","type":"multiple","options":["Chỉ trong giai đoạn phôi.","Trong suốt giai đoạn ấu trùng đến nhộng.","Chỉ ở giai đoạn trưởng thành.","Chỉ trong giai đoạn sau ấu trùng."]},{"id":"1775552052624295zc","points":0.4,"correctAnswer":"2","text":"Dựa trên các đặc điểm các giai đoạn của sinh trưởng và phát triển của động vật. Có bao nhiêu phát biểu sau đây đúng?\nI. Giai đoạn phôi chỉ diễn ra bên ngoài cơ thể mẹ đối với động vật thụ tinh ngoài.\nII. Ở người, sự phát triển từ con non đến trưởng thành qua biến thái không hoàn toàn.\nIII. Quá trình phát triển của động vật có thể trải qua: Biến thái  (hoàn toàn và không HT) và không qua biến thái.\nIV. Giai đoạn hậu phôi: từ con non (nở từ trứng/mới sinh) →  thành con trưởng thành.","options":["1","2","3","4"],"type":"multiple"},{"id":"1775552052890fgdsn","text":"Qua đặc điểm phát triển không qua biến thái và qua biến thái của động vật. Có bao nhiêu phát biểu sau đây đúng?\nI. Phát triển của động vật không qua biến thái là con non giống con trưởng thành.\nII. Phát triển của động vật qua biến thái là kiểu phát triển có sự thay đổi đột ngột về hình thái, cấu tạo và sinh lí của động vật sau khi sinh ra hoặc nở từ trứng ra.\nIII. Phát triển của động vật không qua biến thái là con non có hình thái, cấu tạo và sinh lí tương tự với con trưởng thành.\nIV. Thú, chim, người là phát triển qua biến thái.","points":0.4,"correctAnswer":"3","options":["1","2","3","4"],"type":"multiple"},{"id":"1775552053158me1rd","options":["1","2","3","4"],"type":"multiple","text":"Qua đặc điểm phát triển qua biến thái không hoàn toàn của động vật. Có bao nhiêu phát biểu sau đây đúng?\nI. Ấu trùng trải qua nhiều lần lột xác để trở thành con trưởng thành.\nII. Vòng đời trải qua 4 giai đoạn, bao gồm: trứng, ấu trùng, nhộng và trưởng thành.\nIII. Kiểu phát triển này có ở một số loài côn trùng như châu chấu, cào cào, gián, ...\nIV. Ấu trùng có hình dạng, cấu tạo và sinh lí gần giống với con trưởng thành.","correctAnswer":"3","points":0.4},{"id":"1775552053455yn76n","text":"Có bao nhiêu phát biểu sau đây đúng về những yếu tố ảnh hưởng đến sự sinh trưởng và phát triển của động vật?\nI. Thức ăn là yếu tố bên ngoài là yếu tố ảnh hưởng mạnh nhất lên quá trình sinh trưởng và phát triển của động vật và người. \nII. Các chất dinh dưỡng có trong thức ăn đều cần cho sinh trưởng và phát triển của động vật và người.\nIII. Nhiệt độ quá cao hoặc quá thấp ít ảnh hưởng đến quá trình sinh trưởng và phát triển của động vật đẳng nhiệt.\nIV. Động vật biến nhiệt  chịu ảnh hưởng của nhiệt độ ít hơn só với động vật đẳng nhiệt.","points":0.4,"correctAnswer":"2","type":"multiple","options":["1","2","3","4"]},{"id":"1775552053720e750r","points":1,"type":"tf","subQuestions":[{"answer":"đúng","text":"Ta có thể điều chỉnh thời gian nuôi từ 10-12 tháng xuống ngắn hơn, nhưng vẫn đạt trọng lượng 50-60kg."},{"text":"Chỉ cần thực hiện phép lai lợn ỉ (mẹ) với lợn Đại Bạch (bố) nhập khẩu từ nước ngoài về, chúng ta sẽ thu được con lợn lai sinh trưởng và phát triển nhanh, tầm vóc to cao, thời gian nuôi dưỡng ngắn…, giống hoàn toàn con bố Đại Bạch.","answer":"sai"},{"answer":"đúng","text":"Có thể bổ sung hormone vào khẩu phần ăn của lợn ỉ với liều lượng thích hợp để tăng tốc độ sinh trưởng và phát triển, nhưng không nên lạm dụng."},{"text":"Nên bán thời điểm lợn ỉ được 50-60kg là vì lúc ấy thịt đạt chất lượng cao, ngon nhất. Nuôi tiếp thịt lợn sẽ giảm dần về chất lượng.","answer":"đúng"}],"text":"Lợn ỉ là giống lợn của Việt Nam. Khi nuôi chăn thả tự nhiên được 10-12 tháng đạt trọng lượng 50-60kg thì xuất chuồng. Mỗi nhận định sau đây là Đúng hay Sai?"},{"id":"1775552053996y0u26","type":"tf","points":1,"text":"Khi nói về sinh sản:","subQuestions":[{"answer":"đúng","text":"Sinh sản là quá trình tạo ra cơ thể mới, đảm bảo sự phát triển liên tục của loài."},{"text":"Sinh sản hữu tính là tạo ra cơ thể mới với các đặc điểm giống cá thể ban đầu mà không có sự đóng góp vật chất di truyền của cá thể khác.","answer":"sai"},{"answer":"sai","text":"Sinh sản vô tính là có sự kết hợp giữa giao tử đực và giao tử cái tạo thành hợp tử, hợp tử phát triển thành cơ thể mới."},{"answer":"đúng","text":"Sinh sản ở sinh vật có thể là sinh sản vô tính hoặc hữu tính."}]},{"id":"1775552054272tof3a","type":"tf","points":1,"text":"đặc trưng sinh sản vô tính ở sinh vật","subQuestions":[{"text":"Cơ thể mới được hình thành từ một phần cơ thể mẹ, không có sự kết hợp giữa giao tử đực và giao tử cái.","answer":"đúng"},{"answer":"đúng","text":"Sinh sản vô tính dựa trên cơ sở quá trình nguyên phân."},{"answer":"sai","text":"Cơ thể mới có sự tái tổ hợp vật chất di truyền của bố và mẹ, tạo nên nhiều tổ hợp gene đa dạng."},{"answer":"sai","text":"Được điều hoà chủ yếu thông qua điều hoà quá trình phát sinh giao tử dưới sự tác động của các hormone."}]},{"id":"1775552054541wc8ce","points":1,"type":"tf","subQuestions":[{"answer":"đúng","text":"Sự kết hợp giữa giao tử đực và giao tử cái tạo thành hợp tử. Hợp tử phát triển thành cơ thể mới."},{"text":"Sinh sản hữu tính dựa trên cơ sở quá trình nguyên phân, giảm phân và thụ tinh.","answer":"đúng"},{"text":"Tế bào ở cơ thể mới mang bộ nhiễm sắc thể giống hệt bộ nhiễm sắc thể ở tế bào cơ thể mẹ.","answer":"sai"},{"answer":"sai","text":"Quá trình sinh sản này được điều hoà chủ yếu thông qua cơ chế kiểm soát chu kì tế bào."}],"text":"đặc trưng sinh sản hữu tính ở sinh vật?"},{"id":"1775552054821c65f1","type":"tf","points":1,"text":"đặc điểm của sinh sản hữu tính ở sinh vật?","subQuestions":[{"text":"Có hình thành giao tử.","answer":"đúng"},{"text":"Con mang một nửa đặc điểm của bố và một nửa của mẹ.","answer":"đúng"},{"text":"Có sự kết hợp của giao tử đực và giao tử cái hình thành hợp tử, từ đó phát triển thành cá thể mới.","answer":"đúng"},{"answer":"sai","text":"Không có sự thụ tinh."}]},{"id":"1775552055102cixdv","type":"tf","text":"Khi nói về giai đoạn sau sinh ở người. Mỗi nhận định sau đây là Đúng hay Sai?","subQuestions":[{"text":"Sự phát triển ở người không qua biến thái.","answer":"đúng"},{"text":"Ở giai đoạn dậy thì, cơ thể cần vận động để phát triển, nên cần ít thời gian ngủ.","answer":"sai"},{"text":"Dậy thì là giai đoạn sinh trưởng và phát triển mạnh mẽ.","answer":"đúng"},{"text":"Trong giai đoạn dậy thì, cơ thể có nhiều thay đổi về thể chất, sinh lí và tâm lí.","answer":"đúng"}],"points":1},{"id":"1775552055374xmyij","type":"tf","text":"Mỗi nhận đinh sau là Đúng hay Sai khi nói về hậu quả của việc quan hệ tình dục không an toàn ở người chưa thành niên?","subQuestions":[{"text":"Mang thai ngoài ý muốn.","answer":"đúng"},{"text":"Tổn thương tinh thần, tâm lý.","answer":"đúng"},{"text":"Ảnh hưởng đến học tập và cuộc sống.","answer":"đúng"},{"text":"Mắc các bệnh lây truyền qua đường tình dục.","answer":"đúng"}],"points":1}];
+        window.QUIZ_SETTINGS = {"webAppUrl":"https://script.google.com/macros/s/AKfycbwH12cpShSYxJBrnJRGpS1VTQyGhxAE98oa884La5qxzMty6y4N_YuuyDdQtl6_LX_A/exec","sheetUrl":""};
+    </script>
+    <script type="text/babel">
+        const shuffleArray = (array) => {
+            const newArr = [...array];
+            for (let i = newArr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArr[i], newArr[j]] = [newArr[j], newArr[i]];
+            }
+            return newArr;
+        };
+
+        function StudentApp() {
+            const [studentName, setStudentName] = React.useState('');
+            const [view, setView] = React.useState('login'); 
+            const [questions] = React.useState(window.QUIZ_DATA || []);
+            const [currentQuiz, setCurrentQuiz] = React.useState([]);
+            const [answers, setAnswers] = React.useState({});
+            const [score, setScore] = React.useState(0);
+
+            const startQuiz = () => {
+                const poolNormal = questions.filter(q => q.type === 'short' || q.type === 'multiple');
+                const poolTf = questions.filter(q => q.type === 'tf');
+                
+                if (poolNormal.length === 0 && poolTf.length === 0) {
+                    alert("Ngân hàng đề đang trống! Vui lòng báo giáo viên cập nhật.");
+                    return;
+                }
+                const selectedNormal = shuffleArray(poolNormal).slice(0, 20);
+                const selectedTf = shuffleArray(poolTf).slice(0, 2);
+                const preparedQs = shuffleArray([...selectedNormal, ...selectedTf]).map(q => {
+                    if (q.type === 'multiple') return Object.assign({}, q, { displayOptions: shuffleArray(q.options) });
+                    return q;
+                });
+                setCurrentQuiz(preparedQs);
+                setAnswers({});
+                setView('quiz');
+            };
+
+            const submitQuiz = () => {
+                let total = 0;
+                currentQuiz.forEach(q => {
+                    if (q.type === 'tf') {
+                        let correctSubs = 0;
+                        q.subQuestions.forEach((sub, idx) => {
+                            const key = q.id + '_' + idx;
+                            const userAns = (answers[key] || "").trim().toLowerCase();
+                            if (userAns === sub.answer.trim().toLowerCase()) correctSubs++;
+                        });
+                        total += correctSubs * 0.25; 
+                    } else {
+                        const userAns = (answers[q.id] || "").trim().toLowerCase();
+                        const correctAns = q.correctAnswer.trim().toLowerCase();
+                        if (userAns === correctAns) total += q.points; 
+                    }
+                });
+                setScore(total);
+                setView('result');
+
+                // KỸ THUẬT GỬI ĐIỂM 3 LỚP (SIÊU BẬT TƯỜNG LỬA) CHO FILE HTML RỜI
+                const targetWebAppUrl = (window.QUIZ_SETTINGS && window.QUIZ_SETTINGS.webAppUrl) ? window.QUIZ_SETTINGS.webAppUrl : "https://script.google.com/macros/s/AKfycbwH12cpShSYxJBrnJRGpS1VTQyGhxAE98oa884La5qxzMty6y4N_YuuyDdQtl6_LX_A/exec";
+                if (targetWebAppUrl) {
+                    try {
+                        const url = new URL(targetWebAppUrl);
+                        url.searchParams.append('name', studentName);
+                        url.searchParams.append('score', total);
+                        url.searchParams.append('t', Date.now()); // Chống lưu cache
+                        
+                        const finalUrl = url.toString();
+
+                        // Lớp 1: Fetch (no-cors) - Chuẩn Web mới
+                        fetch(finalUrl, { mode: 'no-cors', method: 'GET' }).catch(function(e){});
+                        
+                        // Lớp 2: Image Beacon - Vượt cơ chế chặn theo dõi của Safari / Zalo trên điện thoại
+                        const img = new Image();
+                        img.src = finalUrl;
+                        
+                        // Lớp 3: Script Injection - Vượt mọi chính sách CORS khắt khe nhất
+                        const script = document.createElement('script');
+                        script.src = finalUrl;
+                        document.body.appendChild(script);
+                        setTimeout(function() { if (script.parentNode) script.parentNode.removeChild(script); }, 3000);
+                    } catch(e) { console.error(e); }
+                }
+            };
+
+            return (
+                <div className="max-w-4xl mx-auto p-4 md:p-8">
+                    <header className="flex justify-between items-center mb-8 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h1 className="text-2xl font-bold text-blue-600 flex items-center gap-2">🏆 Thi Trắc Nghiệm</h1>
+                        {studentName && view !== 'login' && <p className="text-slate-500 text-sm font-bold">👤 {studentName}</p>}
+                    </header>
+
+                    {view === 'login' && (
+                        <div className="max-w-md mx-auto bg-white p-8 rounded-3xl shadow-xl text-center">
+                            <div className="text-6xl mb-4">🎓</div>
+                            <h2 className="text-2xl font-bold mb-6">Thông tin thí sinh</h2>
+                            <input type="text" placeholder="Nhập họ và tên..." className="w-full p-4 border-2 rounded-xl mb-4 outline-none focus:border-blue-500" value={studentName} onChange={(e) => setStudentName(e.target.value)} />
+                            <button disabled={!studentName.trim()} onClick={() => setView('home')} className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold disabled:opacity-50">Tiếp tục</button>
+                        </div>
+                    )}
+
+                    {view === 'home' && (
+                        <div className="text-center py-12 bg-white rounded-3xl shadow-md border border-slate-100">
+                            <h2 className="text-3xl font-bold mb-4 italic">Xin chào, {studentName}!</h2>
+                            <p className="text-slate-600 mb-8">Đề thi gồm 22 câu hỏi ngẫu nhiên. Tổng điểm: 10.</p>
+                            <button onClick={startQuiz} className="bg-blue-600 hover:bg-blue-700 text-white px-12 py-4 rounded-2xl font-bold text-xl shadow-lg transition-all">Bắt đầu làm bài thi</button>
+                        </div>
+                    )}
+
+                    {view === 'quiz' && (
+                        <div className="space-y-6 pb-24">
+                            <div className="sticky top-4 z-10 bg-blue-600 text-white p-4 rounded-2xl shadow-xl flex justify-between items-center">
+                                <div><p className="text-xs opacity-80">Thí sinh</p><p className="font-bold">{studentName}</p></div>
+                                <button onClick={submitQuiz} className="bg-white text-blue-600 px-6 py-2 rounded-xl font-bold shadow">Nộp bài ngay</button>
+                            </div>
+                            {currentQuiz.map((q, index) => (
+                                <div key={q.id} className={"bg-white p-6 rounded-2xl shadow-md border-l-8 " + (q.type === 'tf' ? 'border-purple-500' : 'border-blue-500')}>
+                                    <div className="flex justify-between mb-4">
+                                        <span className="font-bold text-slate-500">CÂU {index + 1}</span>
+                                        <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded">{q.points} ĐIỂM</span>
+                                    </div>
+                                    <h4 className="text-lg font-bold mb-4">{q.text}</h4>
+                                    
+                                    {q.type === 'short' && (
+                                        <input type="text" className="w-full p-4 border-2 border-slate-100 rounded-xl outline-none focus:border-blue-500" placeholder="Viết câu trả lời..." value={answers[q.id] || ""} onChange={(e) => setAnswers(Object.assign({}, answers, {[q.id]: e.target.value}))} />
+                                    )}
+
+                                    {q.type === 'multiple' && (
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                            {q.displayOptions.map((opt, i) => (
+                                                <button key={i} onClick={() => setAnswers(Object.assign({}, answers, {[q.id]: opt}))} className={"text-left p-4 rounded-xl border-2 font-medium transition " + (answers[q.id] === opt ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white hover:border-blue-300')}>{opt}</button>
+                                            ))}
+                                        </div>
+                                    )}
+
+                                    {q.type === 'tf' && (
+                                        <div className="space-y-3 mt-4 bg-slate-50 p-4 rounded-xl">
+                                            <p className="text-sm font-bold text-slate-500 mb-2">Chọn Đúng hoặc Sai cho mỗi phát biểu:</p>
+                                            {q.subQuestions.map((sub, i) => {
+                                                const ansKey = q.id + '_' + i;
+                                                return (
+                                                <div key={i} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-white border rounded-lg">
+                                                    <span className="flex-1 font-medium">{String.fromCharCode(97 + i)}. {sub.text}</span>
+                                                    <div className="flex gap-2 shrink-0">
+                                                        <button onClick={() => setAnswers(Object.assign({}, answers, {[ansKey]: 'đúng'}))} className={"px-6 py-2 rounded-lg font-bold border-2 transition " + (answers[ansKey] === 'đúng' ? 'bg-green-500 text-white border-green-500' : 'text-slate-600 hover:bg-slate-100')}>Đúng</button>
+                                                        <button onClick={() => setAnswers(Object.assign({}, answers, {[ansKey]: 'sai'}))} className={"px-6 py-2 rounded-lg font-bold border-2 transition " + (answers[ansKey] === 'sai' ? 'bg-red-500 text-white border-red-500' : 'text-slate-600 hover:bg-slate-100')}>Sai</button>
+                                                    </div>
+                                                </div>
+                                            )})}
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
+                    {view === 'result' && (
+                        <div className="bg-white rounded-3xl shadow-xl overflow-hidden">
+                            <div className="bg-blue-600 p-12 text-white text-center">
+                                <p className="text-blue-100 font-bold uppercase tracking-widest mb-2">Kết quả bài thi</p>
+                                <div className="text-7xl font-black mb-2">{score.toFixed(2)}</div>
+                                <p className="text-xl font-medium opacity-80">Điểm / 10</p>
+                            </div>
+                            <div className="p-8">
+                                <h3 className="font-bold text-lg mb-6 border-b pb-2">Chi tiết đáp án:</h3>
+                                <div className="space-y-6">
+                                    {currentQuiz.map((q, idx) => (
+                                        <div key={q.id} className="text-sm border-b pb-4">
+                                            <p className="font-bold text-slate-700 mb-2">Câu {idx+1}: {q.text}</p>
+                                            {q.type === 'tf' ? (
+                                                <div className="space-y-1 pl-4">
+                                                    {q.subQuestions.map((sq, i) => {
+                                                        const userAns = answers[q.id + '_' + i];
+                                                        const isCorrect = userAns === sq.answer;
+                                                        return (
+                                                            <div key={i}>
+                                                                {isCorrect ? '✅' : '❌'} {String.fromCharCode(97 + i)}. {sq.text} (Đáp án: <b>{sq.answer}</b> | Bạn chọn: {userAns || 'Trống'})
+                                                            </div>
+                                                        );
+                                                    })}
+                                                </div>
+                                            ) : (
+                                                <div className="pl-4">
+                                                    {answers[q.id]?.trim().toLowerCase() === q.correctAnswer.trim().toLowerCase() ? '✅' : '❌'} Đáp án đúng: <b>{q.correctAnswer}</b> | Bạn trả lời: {answers[q.id] || '(Trống)'}
+                                                </div>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                                <button onClick={() => window.location.reload()} className="w-full mt-8 bg-slate-900 text-white py-4 rounded-2xl font-bold">Làm Lại Lần Nữa</button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<StudentApp />);
+    </script>
+</body>
+</html>
